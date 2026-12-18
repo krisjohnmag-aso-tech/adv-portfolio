@@ -70,11 +70,11 @@ export const projects: Project[] = [
     ],
     screenshots: [
       {
-        src: "/projects/floodguard-dashboard.png",
-        width: 1881,
-        height: 908,
-        alt: "FloodGuard dashboard in a dark blue theme: a Not Connected indicator and Connect Arduino button at the top, a System Ready banner, a Water Monitoring card showing no data, and a Flood Barrier card with status Unknown.",
-        caption: "FloodGuard, a flood barrier monitoring dashboard.",
+        src: "/projects/olms-dashboard.png",
+        width: 1910,
+        height: 819,
+        alt: "OLMS librarian dashboard named Folio, in a light cream theme: a side menu (Overview, Circulation, Member Requests, Book Catalog, Members, Directory and Staff), a welcome message, four counts (10 copies on shelf, 1 active loan, 1 overdue, 3 members), a Needs attention list with one overdue loan and a Recent loans list.",
+        caption: "The OLMS librarian desk, showing today's overview.",
       },
     ],
   },
