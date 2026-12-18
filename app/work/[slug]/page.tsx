@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CoverArt from "@/components/CoverArt";
@@ -28,6 +29,10 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
+
+  // The first screenshot is the big picture at the top; any others follow below.
+  const cover = project.screenshots?.[0];
+  const moreShots = project.screenshots?.slice(1) ?? [];
 
   const index = projects.findIndex((item) => item.slug === slug);
   const { next } = getNeighbours(slug);
@@ -67,9 +72,48 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
         </div>
       </dl>
 
-      <ParallaxCover className="mt-12 aspect-[4/3] rounded-3xl md:aspect-[21/9]">
-        <CoverArt title={project.title} colors={project.colors} variant={index} />
-      </ParallaxCover>
+      {cover ? (
+        <figure className="mt-12">
+          <a
+            href={cover.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block overflow-hidden rounded-3xl border border-rule bg-surface"
+            aria-label={`Open full size: ${cover.caption} (opens in a new tab)`}
+          >
+            <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} priority sizes="(min-width: 1024px) 1024px, 100vw" className="h-auto w-full" />
+          </a>
+          <figcaption className="label mt-3">{cover.caption}</figcaption>
+        </figure>
+      ) : (
+        <ParallaxCover className="mt-12 aspect-[4/3] rounded-3xl md:aspect-[21/9]">
+          <CoverArt title={project.title} colors={project.colors} variant={index} />
+        </ParallaxCover>
+      )}
+
+      {moreShots.length > 0 && (
+        <section aria-labelledby="screenshots-heading" className="mt-20">
+          <h2 id="screenshots-heading" className="text-2xl font-semibold tracking-tight">
+            More screenshots
+          </h2>
+          <div className="mt-6 space-y-8">
+            {moreShots.map((shot) => (
+              <figure key={shot.src}>
+                <a
+                  href={shot.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block overflow-hidden rounded-2xl border border-rule"
+                  aria-label={`Open full size: ${shot.caption} (opens in a new tab)`}
+                >
+                  <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 1024px) 1024px, 100vw" className="h-auto w-full" />
+                </a>
+                <figcaption className="label mt-3">{shot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="mt-20 space-y-16">
         {sections.map((section) => (

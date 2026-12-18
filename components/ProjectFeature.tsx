@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
-import CoverArt from "./CoverArt";
+import Cover from "./Cover";
 import ParallaxCover from "./ParallaxCover";
 import SampleBadge from "./SampleBadge";
 
@@ -22,7 +22,7 @@ export default function ProjectFeature({ project, index, wide = false }: Project
               wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]"
             }`}
           >
-            <CoverArt title={project.title} colors={project.colors} variant={index} />
+            <Cover project={project} index={index} sizes={wide ? "(min-width: 1152px) 1100px, 100vw" : "(min-width: 768px) 540px, 100vw"} />
           </ParallaxCover>
           {/* Arrow badge: fades and slides in on hover. Opacity + transform only. */}
           <span

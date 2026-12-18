@@ -16,6 +16,8 @@ export interface Project {
   approach: string;
   result: string;
   metrics: { label: string; value: string }[];
+  /** Optional screenshots in /public, shown on the case-study page. */
+  screenshots?: { src: string; width: number; height: number; alt: string; caption: string }[];
 }
 
 // The order here is the order on the site.
@@ -38,6 +40,15 @@ export const projects: Project[] = [
       { label: "User roles", value: "4" },
       { label: "App pages", value: "50" },
     ],
+    screenshots: [
+      {
+        src: "/projects/301-east-storefront.png",
+        width: 1918,
+        height: 953,
+        alt: "301 East Drugstore storefront home page: a search bar, account and cart links, category menu (OTC, Wellness, Prescription, First Aid, Personal Care, Baby Care, Replies), a green hero banner reading Improving Health With the Best Medicine with Shop Now and Top Products buttons, a row of shipping and payment guarantees, and banners for personal care, wellness and baby care products.",
+        caption: "The 301 East Drugstore storefront home page.",
+      },
+    ],
   },
   {
     slug: "olms",
@@ -57,6 +68,15 @@ export const projects: Project[] = [
       { label: "User roles", value: "2" },
       { label: "Backend", value: "PHP API" },
     ],
+    screenshots: [
+      {
+        src: "/projects/floodguard-dashboard.png",
+        width: 1881,
+        height: 908,
+        alt: "FloodGuard dashboard in a dark blue theme: a Not Connected indicator and Connect Arduino button at the top, a System Ready banner, a Water Monitoring card showing no data, and a Flood Barrier card with status Unknown.",
+        caption: "FloodGuard, a flood barrier monitoring dashboard.",
+      },
+    ],
   },
   {
     slug: "pickwise",
@@ -75,6 +95,15 @@ export const projects: Project[] = [
       { label: "Training examples", value: "9.8k" },
       { label: "Intent classes", value: "6" },
       { label: "Data source", value: "Live" },
+    ],
+    screenshots: [
+      {
+        src: "/projects/pickwise-chat.png",
+        width: 1919,
+        height: 948,
+        alt: "PickWise Tactical Coach chat screen in a dark theme with a conversation sidebar and a New chat button, four suggested questions along the top (Who counters Anti-Mage, Best items for PA, How to beat Sniper, What does BKB do) and a message box at the bottom.",
+        caption: "The PickWise chat screen, with suggested questions and a message box.",
+      },
     ],
   },
 ];

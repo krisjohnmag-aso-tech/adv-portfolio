@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
-import CoverArt from "./CoverArt";
+import Cover from "./Cover";
 import SampleBadge from "./SampleBadge";
 
 // One row of the work index: thumbnail, title, tags, year.
@@ -10,7 +10,7 @@ export default function ProjectRow({ project, index, hidden = false }: { project
       <article className="group relative grid items-center gap-5 py-7 outline-0 outline-offset-4 outline-accent has-[:focus-visible]:outline-2 md:grid-cols-[14rem_1fr_auto] md:gap-10">
         <div className="aspect-[16/10] overflow-hidden rounded-2xl">
           <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-105">
-            <CoverArt title={project.title} colors={project.colors} variant={index} />
+            <Cover project={project} index={index} sizes="(min-width: 768px) 224px, 100vw" />
           </div>
         </div>
         <div className="transition-transform duration-300 ease-out md:group-hover:translate-x-2">
